@@ -38,3 +38,4 @@ use the editor.
 - Mount the session-only carry bot in a root context so public market ingestion and paper positions survive internal page navigation without browser storage or real order routing.
 - Carry markets join identical active spot/linear-perpetual symbols with instrument funding intervals; rank a liquidity-selected universe using net annualized carry on total committed capital, not success probabilities.
 - Paper funding credits require a historical settled rate; estimate settlement notional at the observed mark and label that approximation. Reserve fully funded spot plus short collateral, and model margin separately from total equity.
+- Abuse Lab (`abuseLab.ts`) is a seeded synthetic simulator: disgorgement = gross gain at settlement minus assumed push cost; outputs are teaching heuristics, never findings about real participants or legal advice.

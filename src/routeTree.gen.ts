@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DeskRouteImport } from './routes/desk'
+import { Route as LabRouteImport } from './routes/lab'
 import { Route as ScreenerRouteImport } from './routes/screener'
 import { Route as ApiPublicJobsCloudCarryRouteImport } from './routes/api/public/jobs/cloud-carry'
 
@@ -22,6 +23,11 @@ const IndexRoute = IndexRouteImport.update({
 const DeskRoute = DeskRouteImport.update({
   id: '/desk',
   path: '/desk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LabRoute = LabRouteImport.update({
+  id: '/lab',
+  path: '/lab',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ScreenerRoute = ScreenerRouteImport.update({
@@ -38,12 +44,14 @@ const ApiPublicJobsCloudCarryRoute = ApiPublicJobsCloudCarryRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/desk': typeof DeskRoute
+  '/lab': typeof LabRoute
   '/screener': typeof ScreenerRoute
   '/api/public/jobs/cloud-carry': typeof ApiPublicJobsCloudCarryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/desk': typeof DeskRoute
+  '/lab': typeof LabRoute
   '/screener': typeof ScreenerRoute
   '/api/public/jobs/cloud-carry': typeof ApiPublicJobsCloudCarryRoute
 }
@@ -51,20 +59,29 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/desk': typeof DeskRoute
+  '/lab': typeof LabRoute
   '/screener': typeof ScreenerRoute
   '/api/public/jobs/cloud-carry': typeof ApiPublicJobsCloudCarryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/desk' | '/screener' | '/api/public/jobs/cloud-carry'
+  fullPaths:
+    '/' | '/desk' | '/lab' | '/screener' | '/api/public/jobs/cloud-carry'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/desk' | '/screener' | '/api/public/jobs/cloud-carry'
-  id: '__root__' | '/' | '/desk' | '/screener' | '/api/public/jobs/cloud-carry'
+  to: '/' | '/desk' | '/lab' | '/screener' | '/api/public/jobs/cloud-carry'
+  id:
+    | '__root__'
+    | '/'
+    | '/desk'
+    | '/lab'
+    | '/screener'
+    | '/api/public/jobs/cloud-carry'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DeskRoute: typeof DeskRoute
+  LabRoute: typeof LabRoute
   ScreenerRoute: typeof ScreenerRoute
   ApiPublicJobsCloudCarryRoute: typeof ApiPublicJobsCloudCarryRoute
 }
@@ -83,6 +100,13 @@ declare module '@tanstack/react-router' {
       path: '/desk'
       fullPath: '/desk'
       preLoaderRoute: typeof DeskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lab': {
+      id: '/lab'
+      path: '/lab'
+      fullPath: '/lab'
+      preLoaderRoute: typeof LabRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/screener': {
@@ -105,6 +129,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DeskRoute: DeskRoute,
+  LabRoute: LabRoute,
   ScreenerRoute: ScreenerRoute,
   ApiPublicJobsCloudCarryRoute: ApiPublicJobsCloudCarryRoute,
 }

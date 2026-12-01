@@ -135,6 +135,7 @@ const STATIONS = [
   { to: '/', label: 'Surveillance', tag: 'LIVE BOOK', c: 'border-mm/60 bg-mm/10 text-mm', a: 'bg-mm text-background border-mm' },
   { to: '/screener', label: '50-Asset Screener', tag: 'TOP 50', c: 'border-perp/60 bg-perp/10 text-perp', a: 'bg-perp text-background border-perp' },
   { to: '/desk', label: 'Hedge Desk', tag: 'PAPER BOT', c: 'border-bid/60 bg-bid/10 text-bid', a: 'bg-bid text-background border-bid' },
+  { to: '/lab', label: 'Abuse Lab', tag: 'FORENSIC', c: 'border-warn/60 bg-warn/10 text-warn', a: 'bg-warn text-background border-warn' },
 ] as const;
 
 function TerminalNavigation() {
