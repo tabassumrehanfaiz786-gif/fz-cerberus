@@ -23,6 +23,7 @@ export type Database = {
           ts: string
           unrealized: number
         }
+        ComputedFields: never
         Insert: {
           costs: number
           equity: number
@@ -49,6 +50,7 @@ export type Database = {
           ts: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number | null
           detail: string
@@ -83,6 +85,7 @@ export type Database = {
           realized: number | null
           symbol: string
         }
+        ComputedFields: never
         Insert: {
           asset: string
           close_reason?: string | null
