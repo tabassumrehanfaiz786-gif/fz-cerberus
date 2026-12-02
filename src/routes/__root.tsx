@@ -12,8 +12,8 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { CarryProvider } from '@/components/cerberus/CarryProvider';
-import { useCarry } from '@/components/cerberus/CarryProvider';
+import { CarryProvider } from "@/components/cerberus/CarryProvider";
+import { useCarry } from "@/components/cerberus/CarryProvider";
 
 function NotFoundComponent() {
   return (
@@ -81,10 +81,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Cerberus — Market Surveillance & Paper Carry" },
-      { name: "description", content: "Public market surveillance and live-data cash-and-carry paper research." },
+      {
+        name: "description",
+        content: "Public market surveillance and live-data cash-and-carry paper research.",
+      },
       { name: "author", content: "Lovable" },
       { property: "og:title", content: "Cerberus — Market Surveillance & Paper Carry" },
-      { property: "og:description", content: "Live crypto market research, carry screening and simulated hedging." },
+      {
+        property: "og:description",
+        content: "Live crypto market research, carry screening and simulated hedging.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -123,36 +129,85 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <CarryProvider>
-      <TerminalNavigation />
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+        <TerminalNavigation />
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <Outlet />
       </CarryProvider>
     </QueryClientProvider>
   );
 }
 
 const STATIONS = [
-  { to: '/', label: 'Surveillance', tag: 'LIVE BOOK', c: 'border-mm/60 bg-mm/10 text-mm', a: 'bg-mm text-background border-mm' },
-  { to: '/screener', label: '50-Asset Screener', tag: 'TOP 50', c: 'border-perp/60 bg-perp/10 text-perp', a: 'bg-perp text-background border-perp' },
-  { to: '/desk', label: 'Hedge Desk', tag: 'PAPER BOT', c: 'border-bid/60 bg-bid/10 text-bid', a: 'bg-bid text-background border-bid' },
-  { to: '/lab', label: 'Abuse Lab', tag: 'FORENSIC', c: 'border-warn/60 bg-warn/10 text-warn', a: 'bg-warn text-background border-warn' },
+  {
+    to: "/",
+    label: "Surveillance",
+    tag: "LIVE BOOK",
+    c: "border-mm/60 bg-mm/10 text-mm",
+    a: "bg-mm text-background border-mm",
+  },
+  {
+    to: "/screener",
+    label: "50-Asset Screener",
+    tag: "TOP 50",
+    c: "border-perp/60 bg-perp/10 text-perp",
+    a: "bg-perp text-background border-perp",
+  },
+  {
+    to: "/desk",
+    label: "Hedge Desk",
+    tag: "PAPER BOT",
+    c: "border-bid/60 bg-bid/10 text-bid",
+    a: "bg-bid text-background border-bid",
+  },
+  {
+    to: "/lab",
+    label: "Abuse Lab",
+    tag: "FORENSIC",
+    c: "border-warn/60 bg-warn/10 text-warn",
+    a: "bg-warn text-background border-warn",
+  },
+  {
+    to: "/defense",
+    label: "Defense Engine",
+    tag: "TIER 4",
+    c: "border-defense/60 bg-defense/10 text-defense",
+    a: "bg-defense text-background border-defense",
+  },
+  {
+    to: "/firewall",
+    label: "Systemic Firewall",
+    tag: "TIER 5",
+    c: "border-firewall/60 bg-firewall/10 text-firewall",
+    a: "bg-firewall text-background border-firewall",
+  },
 ] as const;
 
 function TerminalNavigation() {
   const b = useCarry();
   return (
-    <nav aria-label="Terminal navigation" className="flex flex-wrap items-center gap-2 border-b border-border bg-background px-3 py-2 font-mono">
-      <span className="mr-2 text-sm font-bold text-foreground">CERBERUS<span className="text-mm"> ▲</span></span>
-      {STATIONS.map(s => (
-        <Link key={s.to} to={s.to} activeOptions={{ exact: true }}
+    <nav
+      aria-label="Terminal navigation"
+      className="flex flex-wrap items-center gap-2 border-b border-border bg-background px-3 py-2 font-mono"
+    >
+      <span className="mr-2 text-sm font-bold text-foreground">
+        CERBERUS<span className="text-mm"> ▲</span>
+      </span>
+      {STATIONS.map((s) => (
+        <Link
+          key={s.to}
+          to={s.to}
+          activeOptions={{ exact: true }}
           className={`flex items-center gap-2 border px-3 py-1.5 text-xs font-semibold transition-opacity hover:opacity-90 ${s.c}`}
-          activeProps={{ className: s.a }}>
+          activeProps={{ className: s.a }}
+        >
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-current" />
           {s.label}
           <span className="text-[9px] opacity-70">{s.tag}</span>
         </Link>
       ))}
-      <span className="ml-auto py-1 text-[10px] text-muted-foreground">PAPER ONLY · {b?.enabled ? `${b.positions.length} HEDGES ACTIVE` : 'NO REAL ORDERS'}</span>
+      <span className="ml-auto py-1 text-[10px] text-muted-foreground">
+        PAPER ONLY · {b?.enabled ? `${b.positions.length} HEDGES ACTIVE` : "NO REAL ORDERS"}
+      </span>
     </nav>
   );
 }

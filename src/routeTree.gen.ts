@@ -10,7 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DefenseRouteImport } from './routes/defense'
 import { Route as DeskRouteImport } from './routes/desk'
+import { Route as FirewallRouteImport } from './routes/firewall'
 import { Route as LabRouteImport } from './routes/lab'
 import { Route as ScreenerRouteImport } from './routes/screener'
 import { Route as ApiPublicJobsCloudCarryRouteImport } from './routes/api/public/jobs/cloud-carry'
@@ -20,9 +22,19 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DefenseRoute = DefenseRouteImport.update({
+  id: '/defense',
+  path: '/defense',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DeskRoute = DeskRouteImport.update({
   id: '/desk',
   path: '/desk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FirewallRoute = FirewallRouteImport.update({
+  id: '/firewall',
+  path: '/firewall',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LabRoute = LabRouteImport.update({
@@ -43,14 +55,18 @@ const ApiPublicJobsCloudCarryRoute = ApiPublicJobsCloudCarryRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/defense': typeof DefenseRoute
   '/desk': typeof DeskRoute
+  '/firewall': typeof FirewallRoute
   '/lab': typeof LabRoute
   '/screener': typeof ScreenerRoute
   '/api/public/jobs/cloud-carry': typeof ApiPublicJobsCloudCarryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/defense': typeof DefenseRoute
   '/desk': typeof DeskRoute
+  '/firewall': typeof FirewallRoute
   '/lab': typeof LabRoute
   '/screener': typeof ScreenerRoute
   '/api/public/jobs/cloud-carry': typeof ApiPublicJobsCloudCarryRoute
@@ -58,7 +74,9 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/defense': typeof DefenseRoute
   '/desk': typeof DeskRoute
+  '/firewall': typeof FirewallRoute
   '/lab': typeof LabRoute
   '/screener': typeof ScreenerRoute
   '/api/public/jobs/cloud-carry': typeof ApiPublicJobsCloudCarryRoute
@@ -66,13 +84,28 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/desk' | '/lab' | '/screener' | '/api/public/jobs/cloud-carry'
+    | '/'
+    | '/defense'
+    | '/desk'
+    | '/firewall'
+    | '/lab'
+    | '/screener'
+    | '/api/public/jobs/cloud-carry'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/desk' | '/lab' | '/screener' | '/api/public/jobs/cloud-carry'
+  to:
+    | '/'
+    | '/defense'
+    | '/desk'
+    | '/firewall'
+    | '/lab'
+    | '/screener'
+    | '/api/public/jobs/cloud-carry'
   id:
     | '__root__'
     | '/'
+    | '/defense'
     | '/desk'
+    | '/firewall'
     | '/lab'
     | '/screener'
     | '/api/public/jobs/cloud-carry'
@@ -80,7 +113,9 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DefenseRoute: typeof DefenseRoute
   DeskRoute: typeof DeskRoute
+  FirewallRoute: typeof FirewallRoute
   LabRoute: typeof LabRoute
   ScreenerRoute: typeof ScreenerRoute
   ApiPublicJobsCloudCarryRoute: typeof ApiPublicJobsCloudCarryRoute
@@ -95,11 +130,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/defense': {
+      id: '/defense'
+      path: '/defense'
+      fullPath: '/defense'
+      preLoaderRoute: typeof DefenseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/desk': {
       id: '/desk'
       path: '/desk'
       fullPath: '/desk'
       preLoaderRoute: typeof DeskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/firewall': {
+      id: '/firewall'
+      path: '/firewall'
+      fullPath: '/firewall'
+      preLoaderRoute: typeof FirewallRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lab': {
@@ -128,7 +177,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DefenseRoute: DefenseRoute,
   DeskRoute: DeskRoute,
+  FirewallRoute: FirewallRoute,
   LabRoute: LabRoute,
   ScreenerRoute: ScreenerRoute,
   ApiPublicJobsCloudCarryRoute: ApiPublicJobsCloudCarryRoute,

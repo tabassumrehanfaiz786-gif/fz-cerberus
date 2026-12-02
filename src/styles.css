@@ -55,6 +55,8 @@
   --color-mm: var(--mm);
   --color-warn: var(--warn);
   --color-perp: var(--perp);
+  --color-defense: var(--defense);
+  --color-firewall: var(--firewall);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -103,6 +105,8 @@
   --mm: oklch(0.637 0.237 25.33);
   --warn: oklch(0.852 0.199 91.94);
   --perp: oklch(0.789 0.154 211.53);
+  --defense: oklch(0.72 0.19 295);
+  --firewall: oklch(0.78 0.17 60);
   --depth-low: oklch(0.266 0.065 152.934);
   --depth-high: var(--bid);
   --canvas-background: var(--background);
@@ -143,6 +147,8 @@
   --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.551 0.027 264.364);
+  --defense: oklch(0.72 0.19 295);
+  --firewall: oklch(0.78 0.17 60);
 }
 
 @layer base {
@@ -156,4 +162,6 @@
   }
 }
 
-.terminal-panel > div { scrollbar-width: thin; }
+.terminal-panel > div {
+  scrollbar-width: thin;
+}

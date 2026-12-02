@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,9 +28,11 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Cerberus architecture
+
 - Keep public exchange ingestion client-side, with pure quantitative helpers and a separate Deribit block-feed module so instrument normalization is independently testable.
 - Treat public book walls and trade correlations as anonymous behavioral candidates, never firm identities or proof of manipulation.
 - Show idealized gross spread capture separately from signed basis contribution and mark-to-market P&L; midpoint fills cannot establish live profitability.
@@ -39,3 +42,4 @@ use the editor.
 - Carry markets join identical active spot/linear-perpetual symbols with instrument funding intervals; rank a liquidity-selected universe using net annualized carry on total committed capital, not success probabilities.
 - Paper funding credits require a historical settled rate; estimate settlement notional at the observed mark and label that approximation. Reserve fully funded spot plus short collateral, and model margin separately from total equity.
 - Abuse Lab (`abuseLab.ts`) is a seeded synthetic simulator: disgorgement = gross gain at settlement minus assumed push cost; outputs are teaching heuristics, never findings about real participants or legal advice.
+- Defense Engine (`defense.ts`) and Systemic Firewall (`contagion.ts`) are synthetic policy models with explicit costs and fixed network assumptions; they never control venues, freeze assets, identify firms, or claim real-world prevention.
