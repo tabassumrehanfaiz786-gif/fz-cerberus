@@ -70,7 +70,9 @@ export class BlockFeed {
   private open() {
     if (!this.active) return;
     this.status = 'connecting';
-    const ws = new WebSocket('wss://www.deribit.com/ws/api/v2'); this.ws = ws;
+    let ws: WebSocket;
+    try { ws = new WebSocket('wss://www.deribit.com/ws/api/v2'); } catch { this.status = 'blocked'; this.retry = setTimeout(() => this.open(), 5000); return; }
+    this.ws = ws;
     ws.onopen = () => ws.send(JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'public/subscribe', params: { channels: ['trades.future.BTC.100ms', 'trades.option.BTC.100ms'] } }));
     ws.onerror = () => { this.status = 'error'; };
     ws.onclose = () => { if (this.active) { this.status = 'reconnecting'; this.retry = setTimeout(() => this.open(), 3000); } };

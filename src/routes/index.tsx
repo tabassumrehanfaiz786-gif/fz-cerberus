@@ -40,7 +40,7 @@ function Terminal() {
   const [chart, setChart] = useState<'capture' | 'mtm'>('capture');
   const [audit, setAudit] = useState('');
   const [exporting, setExporting] = useState(false);
-  useEffect(() => { const e = new CerberusEngine(); e.start(); setEngine(e); const id = setInterval(() => tick(n => n + 1), 250); return () => { clearInterval(id); e.stop(); }; }, []);
+  useEffect(() => { const e = new CerberusEngine(); setEngine(e); try { e.start(); } catch (err) { console.error('Cerberus feeds failed to start', err); } const id = setInterval(() => tick(n => n + 1), 250); return () => { clearInterval(id); e.stop(); }; }, []);
   if (!engine) return <div className="flex min-h-screen items-center justify-center bg-background font-mono text-muted-foreground">Booting Cerberus…</div>;
   const e = engine, mid = e.mid(e.spot), pmid = e.mid(e.perp), vpin = e.toxicity.value;
   const download = async () => {

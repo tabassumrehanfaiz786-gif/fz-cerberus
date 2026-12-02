@@ -76,7 +76,7 @@ export class CerberusEngine {
   start() {
     if (this.running) return;
     this.running = true;
-    this.blocks.start();
+    try { this.blocks.start(); } catch { this.blocks.status = 'blocked'; }
     this.open();
     this.timer = setInterval(() => {
       const now = Date.now();
@@ -108,7 +108,9 @@ export class CerberusEngine {
 
   private open() {
     if (!this.running) return;
-    const ws = new WebSocket("wss://advanced-trade-ws.coinbase.com");
+    let ws: WebSocket;
+    try { ws = new WebSocket("wss://advanced-trade-ws.coinbase.com"); }
+    catch { this.status.spot = this.status.perp = "blocked"; this.reconnectTimer = setTimeout(() => this.open(), 5000); return; }
     const ids = [CerberusEngine.SPOT, CerberusEngine.PERP];
     ws.onopen = () => {
       for (const channel of ["level2", "market_trades", "heartbeats"]) ws.send(JSON.stringify({ type: "subscribe", product_ids: ids, channel }));
